@@ -3,6 +3,15 @@
 @section('title', $metas['title'])
 @section('meta_description', $metas['meta_description'])
 
+@push('after-styles')
+    <style>
+        [data-doddle="false"] {
+            pointer-events: none;
+            display: none !important;
+        }
+    </style>
+@endpush
+
 @section('content')
     <div class="variant-section page min-h-max pb-8 antialiased overflow-hidden bg-milklife-blue-banner">
 
