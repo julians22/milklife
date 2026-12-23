@@ -166,7 +166,7 @@ return [
          * Package Service Providers...
          */
         UniSharp\LaravelFilemanager\LaravelFilemanagerServiceProvider::class,
-        Intervention\Image\ImageServiceProvider::class,
+        Intervention\Image\Laravel\ServiceProvider::class,
 
         /*
          * Application Service Providers...
