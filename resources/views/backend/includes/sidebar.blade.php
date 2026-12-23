@@ -117,7 +117,7 @@
             </li>
         @endif
 
-        @if ($logged_in_user->hasAllAccess())
+        {{-- @if ($logged_in_user->hasAllAccess())
             <li class="c-sidebar-nav-dropdown">
                 <x-utils.link
                     href="#"
@@ -140,7 +140,7 @@
                     </li>
                 </ul>
             </li>
-        @endif
+        @endif --}}
 
         <li class="c-sidebar-nav-item">
             <x-utils.link

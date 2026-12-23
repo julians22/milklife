@@ -69,40 +69,6 @@ class UserService extends BaseService
     }
 
     /**
-     * @param $info
-     * @param $provider
-     *
-     * @return mixed
-     * @throws GeneralException
-     */
-    public function registerProvider($info, $provider): User
-    {
-        $user = $this->model::where('provider_id', $info->id)->first();
-
-        if (! $user) {
-            DB::beginTransaction();
-
-            try {
-                $user = $this->createUser([
-                    'name' => $info->name,
-                    'email' => $info->email,
-                    'provider' => $provider,
-                    'provider_id' => $info->id,
-                    'email_verified_at' => now(),
-                ]);
-            } catch (Exception $e) {
-                DB::rollBack();
-
-                throw new GeneralException(__('There was a problem connecting to :provider', ['provider' => $provider]));
-            }
-
-            DB::commit();
-        }
-
-        return $user;
-    }
-
-    /**
      * @param  array  $data
      *
      * @return User
@@ -327,8 +293,6 @@ class UserService extends BaseService
             'name' => $data['name'] ?? null,
             'email' => $data['email'] ?? null,
             'password' => $data['password'] ?? null,
-            'provider' => $data['provider'] ?? null,
-            'provider_id' => $data['provider_id'] ?? null,
             'email_verified_at' => $data['email_verified_at'] ?? null,
             'active' => $data['active'] ?? true,
         ]);
